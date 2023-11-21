@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+  <meta name="renderer" content="webkit">
+  <title>Sweet Clock</title>
+
+  <link rel="stylesheet" href="./love_files/style.css">
+
+<body>
+  <main class="main">
+    <section class="date">
+      <div class="date">
+        <h2>Henry and Jillina have known each other for</h2>
+        <div class="timer">
+          <b id="d">0</b> Days <br>
+          <b id="h">0</b> Hours <br>
+          <b id="m">0</b> Minutes <br>
+          <b id="s">0</b> Seconds <br>
+        </div>
+      </div>
+
+      <!--timer-->
+      <script>
+        function timer() {
+          window.setTimeout("timer()", 1000);
+          var dateString = "2021-06-09 12:00:00";
+          var start = new Date(dateString.replace(/-/g, '/'));
+
+          var t = new Date().getTime() - start;
+          var h = ~~(t / 1000 / 60 / 60 % 24);
+          if (h < 10) { h = "0" + h; }
+          var m = ~~(t / 1000 / 60 % 60);
+          if (m < 10) { m = "0" + m; }
+          var s = ~~(t / 1000 % 60);
+          if (s < 10) { s = "0" + s; }
+          document.getElementById('d').innerHTML = ~~(t / 1000 / 60 / 60 / 24);
+          document.getElementById('h').innerHTML = h;
+          document.getElementById('m').innerHTML = m;
+          document.getElementById('s').innerHTML = s;
+        }
+        timer();
+      </script>
+      <!--END：timer-->
+
+      <!--click with heart-->
+      <script src="./love_files/love.js"></script>
+    </section>
+  </main>
+
+  <script type="text/javascript" color="177, 122, 125" opacity="2" zindex="-1" count="200"
+    src="./love_files/canvas-nest.min.js">
+    </script>
+
+  </div><canvas id="c_n5" width="1377" height="675"
+    style="position: fixed; top: 0px; left: 0px; z-index: -1; opacity: 2;"></canvas>
+
+
+</body>
+
+</html>
