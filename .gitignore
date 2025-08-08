@@ -1,0 +1,12 @@
+# macOS system files
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+# Ignore logs
+*.log
+
+# Ignore environment files
+.env
+*.env
